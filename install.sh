@@ -29,8 +29,14 @@ echo "Enter your LastPass email:"
 read EMAIL
 lpass login "$EMAIL"
 
-# Chezmoi init with private repo (adjust URL)
+# Prompt for GitHub details
+echo "Enter your GitHub username:"
+read USERNAME
+echo "Enter your private dotfiles repo name (e.g., dotfiles):"
+read REPO
+
+# Chezmoi init with private repo
 PAT=$(lpass show --password "github-pat")
-chezmoi init --apply "https://youruser:$PAT@github.com/youruser/private-dotfiles.git"
+chezmoi init --apply "https://$USERNAME:$PAT@github.com/$USERNAME/$REPO.git"
 
 echo "Bootstrap complete! Run 'chezmoi apply' to install zsh, starship, devbox, etc."
